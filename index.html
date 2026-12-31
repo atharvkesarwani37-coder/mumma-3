@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#130d18">
+  <title>A New Year, Still You 🎀</title>
+  <style>
+    :root {
+      --ink: #130d18; --plum: #241426; --pink: #ff8eb8; --rose: #f5b1ca;
+      --lav: #c7a9ff; --cream: #fff5f8; --muted: #d8c8d5;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--cream);
+      font-family: ui-rounded, "Trebuchet MS", system-ui, sans-serif;
+      background: radial-gradient(circle at 15% 15%, #52213d 0, transparent 30%),
+                  radial-gradient(circle at 85% 70%, #30204e 0, transparent 34%), var(--ink);
+      overflow-x: hidden;
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .ambient { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+    .particle { position: absolute; bottom: -30px; opacity: .7; animation: floatUp linear forwards; }
+    @keyframes floatUp { to { transform: translateY(-110vh) rotate(25deg); opacity: 0; } }
+    .wrap { position: relative; z-index: 1; width: min(760px, 100%); margin: auto; padding: 22px 18px 38px; }
+    .topline { text-align: center; color: #e9c8e1; font-size: .78rem; letter-spacing: .22em; text-transform: uppercase; margin: 8px 0 20px; }
+    .section { display: none; min-height: 78vh; padding: clamp(24px, 6vw, 48px) clamp(18px, 5vw, 42px); border: 1px solid #ffffff1c; border-radius: 28px; background: linear-gradient(145deg, #281629eF, #130f1beF); box-shadow: 0 20px 70px #0007, inset 0 1px #ffffff12; text-align: center; }
+    .section.active { display: flex; flex-direction: column; align-items: center; justify-content: center; animation: arrive .75s cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes arrive { from { opacity: 0; transform: translateY(18px) scale(.985); filter: blur(5px); } to { opacity: 1; transform: none; filter: blur(0); } }
+    .eyebrow { color: var(--lav); text-transform: uppercase; letter-spacing: .18em; font-size: .75rem; margin: 0 0 14px; }
+    h1 { font-family: Georgia, serif; font-weight: 500; font-size: clamp(2.2rem, 9vw, 4.1rem); line-height: 1.05; margin: 0 0 14px; }
+    h2 { font-family: Georgia, serif; font-weight: 500; font-size: clamp(1.8rem, 7vw, 2.8rem); margin: 0 0 14px; }
+    p { color: var(--muted); line-height: 1.75; margin: 8px 0; }
+    .lead { color: #fff0f6; font-size: 1.08rem; }
+    .pink { color: var(--pink); }
+    .btn {
+      border: 0; color: #2a1020; font-weight: 800; letter-spacing: .03em;
+      background: linear-gradient(135deg, #ffd0e1, #ff8eb8 55%, #c7a9ff);
+      border-radius: 999px; padding: 14px 25px; margin-top: 24px;
+      box-shadow: 0 8px 26px #f58bb64d; transition: transform .2s, box-shadow .2s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 32px #f58bb677; }
+    .btn:active { transform: scale(.96); }
+    .btn.secondary { color: var(--cream); background: #ffffff12; border: 1px solid #f7b5d755; box-shadow: none; }
+    .tiny { font-size: .86rem; color: #cbb9cb; }
+    .photo-frame { width: min(100%, 390px); margin: 20px auto 12px; padding: 7px; border-radius: 24px; background: linear-gradient(135deg, #ff9fc5, #b89aff, #ffb7d0); box-shadow: 0 0 35px #f28eb54d; }
+    .photo-frame img { display: block; width: 100%; max-height: 54vh; object-fit: cover; border-radius: 18px; background: #211722; }
+    .caption { color: #ffe0ed; font-size: 1rem; margin-top: 10px; }
+    .reason-card { width: min(100%, 440px); min-height: 135px; display: grid; place-items: center; margin: 22px 0 4px; padding: 24px; border-radius: 22px; border: 1px solid #f4a8c955; background: linear-gradient(145deg, #51223d, #28203d); font: 1.3rem Georgia, serif; color: #fff1f7; box-shadow: 0 12px 35px #0004; animation: flipIn .55s both; }
+    @keyframes flipIn { from { opacity: 0; transform: rotateY(75deg) scale(.92); } to { opacity: 1; transform: rotateY(0) scale(1); } }
+    .letter { text-align: left; max-width: 560px; width: 100%; background: #fff7f0; color: #422b3a; border-radius: 18px; padding: clamp(20px, 5vw, 34px); box-shadow: 0 15px 40px #0005; line-height: 1.9; }
+    .letter p { color: #563d4d; line-height: 1.9; margin: 12px 0; }
+    .letter .sign { text-align: right; color: #9a4269; font-weight: 700; }
+    .hug { width: min(100%, 420px); border-radius: 22px; margin-top: 18px; box-shadow: 0 0 40px #f5a6c45c; animation: arrive .9s both; }
+    .hidden { display: none !important; }
+    footer { text-align: center; color: #cdb6cb; font-size: .82rem; padding: 22px 8px 0; line-height: 1.7; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <div class="ambient" id="ambient" aria-hidden="true"></div>
+  <main class="wrap">
+    <div class="topline">A little New Year surprise · 2027</div>
+
+    <section class="section active" id="s1">
+      <div class="eyebrow">01 · The Welcome 🎀</div>
+      <h1>hoi cutiee 🤧</h1>
+      <p class="lead">I made something special for you...</p>
+      <p>Before this year begins, I just want you to know how special you are to me. <span class="pink">(khadosh biwi😒)</span></p>
+      <button class="btn" id="startBtn">TAP 😗🎀</button>
+    </section>
+
+    <section class="section" id="s2">
+      <div class="eyebrow">02 · You &amp; Me 🌚</div>
+      <h2>YOU &amp; ME 🌚</h2>
+      <p class="lead">hmm... Kuch jada jaldi ho rhi hai medam ko 🌚</p>
+      <p>Itni bhi kya jaldi hai? Thoda sabr karo madam ji 🤧</p>
+      <div class="photo-frame">
+        <img src="assets/you-and-me.webp" alt="Featured anime picture">
+      </div>
+      <button class="btn" id="to3">NEXT 🌙</button>
+    </section>
+
+    <section class="section" id="s3">
+      <div class="eyebrow">03 · 365 Reasons ❤️</div>
+      <h2>Reasons Why You're My Fav Person</h2>
+      <p>I could write a thousand reasons, and still have more.</p>
+      <div class="reason-card" id="reasonCard">Your beautiful smile.</div>
+      <button class="btn" id="reasonBtn">Reveal Another Reason 💗</button>
+      <button class="btn secondary" id="to4">NEXT 💌</button>
+    </section>
+
+    <section class="section" id="s4">
+      <div class="eyebrow">04 · A Letter From My Heart 💌</div>
+      <h2>A Letter For My Mumma 🌹</h2>
+      <article class="letter">
+        <p>Dear, Malkin ji ❤️</p>
+        <p>Sab se pahale meri pyari shi biwiii kooo happyyyy walaaa happyyyyy newwww yearrrrrrrrrrrrrr januuuuuuuuuuu cutieeeeeee</p>
+        <p>bby 2026 aap ka bahot bekar gaya hai ik but januuu 😋 2027 ko sirf ham dono hamesha ek dusre ke sath khub sari masti karee ge, 2027 aap ka bekar nahi Jane dunga i promise apna best dunga aap ko khush rakhne ke liye</p>
+        <p>Jo Jo galtiya 2026 ki maine ki hai promise wo sari galtiya 2027 me nahi karu ga khud ko sudharu ga aap ke liye jaisa chaho gi aap vaisa banu ga</p>
+        <p><strong>I LOVE YOUUUU BBBBYYYYYYY BAHOTTTTT SARAAAAAAA LOVEEEE YOUUUU</strong></p>
+        <p class="sign">Your Kutta 🤧💝</p>
+      </article>
+      <button class="btn" id="to5">NEXT ✨</button>
+    </section>
+
+    <section class="section" id="s5">
+      <div class="eyebrow">05 · Our 2027 Wish ✨</div>
+      <h2>Hello, 2027! ❤️</h2>
+      <p class="lead">Bby i loveeeee youuuuuuuu so much and I promise mai hamesha aap ke liye loyal rahu ga sirf aap ka ban ke rahu ga or aap meri ban ke raho gi okieee Bby ❤️</p>
+      <div class="photo-frame">
+        <img src="assets/wish-first.webp" alt="First New Year surprise picture">
+      </div>
+      <p class="caption">jara dekho to cutiee ko 💝🧿</p>
+      <button class="btn" id="hugBtn">One More Hug? ❤️</button>
+      <div id="hugReveal" class="hidden">
+        <img class="hug" src="assets/one-more-hug.webp" alt="Anime couple hugging">
+        <p class="lead pink">A little surprise just for you, Princess. Happy New Year! 🎀</p>
+      </div>
+    </section>
+
+    <footer>Made with love, just for Aaru.<br>2027 — You, Me &amp; Our Little Universe ❤️</footer>
+  </main>
+
+  <script>
+    const sections = [...document.querySelectorAll('.section')];
+    function showSection(n) {
+      sections.forEach((s, i) => s.classList.toggle('active', i === n - 1));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      burstHearts(9);
+    }
+    function burstHearts(count = 6) {
+      const box = document.getElementById('ambient');
+      const symbols = ['♡', '♥', '✦', '✨'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'particle';
+        el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        el.style.left = (Math.random() * 100) + '%';
+        el.style.fontSize = (12 + Math.random() * 20) + 'px';
+        el.style.color = Math.random() > .5 ? '#ff9fc5' : '#c7a9ff';
+        el.style.animationDuration = (5 + Math.random() * 5) + 's';
+        box.appendChild(el);
+        setTimeout(() => el.remove(), 10500);
+      }
+    }
+    setInterval(() => burstHearts(2), 1800);
+
+    document.getElementById('startBtn').addEventListener('click', e => {
+      const btn = e.currentTarget;
+      btn.disabled = true;
+      btn.style.transform = 'scale(.75)';
+      btn.style.opacity = '0';
+      burstHearts(16);
+      setTimeout(() => showSection(2), 3000);
+    });
+    document.getElementById('to3').onclick = () => showSection(3);
+    document.getElementById('to4').onclick = () => showSection(4);
+    document.getElementById('to5').onclick = () => showSection(5);
+
+    const reasons = [
+      'Your beautiful smile.',
+      'Your pretty eyes.',
+      'Your voice.',
+      'Your dudu. 😗🫣',
+      'Your lips.',
+      'The way you make me smile.',
+      'Just being YOU. ❤️'
+    ];
+    let reasonIndex = 0;
+    document.getElementById('reasonBtn').onclick = () => {
+      if (reasonIndex < reasons.length - 1) {
+        reasonIndex++;
+        const card = document.getElementById('reasonCard');
+        card.textContent = reasons[reasonIndex];
+        card.style.animation = 'none';
+        void card.offsetWidth;
+        card.style.animation = '';
+        burstHearts(5);
+      } else {
+        document.getElementById('reasonBtn').textContent = 'All my favourite reasons 💗';
+        burstHearts(8);
+      }
+    };
+
+    document.getElementById('hugBtn').onclick = () => {
+      document.getElementById('hugReveal').classList.remove('hidden');
+      document.getElementById('hugBtn').classList.add('hidden');
+      burstHearts(22);
+    };
+  </script>
+</body>
+</html>
